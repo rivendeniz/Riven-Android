@@ -67,14 +67,31 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: build-log
-          path: build.log
+          path: |
+            build.log
+            release.log
+          if-no-files-found: ignore
           retention-days: 7
 
       - name: Build Release APK (on tag push)
+        id: release_build
         if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
         run: |
+          set -o pipefail
           VERSION="${GITHUB_REF_NAME#v}"
-          gradle assembleRelease -PversionName=$VERSION -PversionCode=${GITHUB_RUN_NUMBER} --no-daemon --console=plain --warning-mode=none
+          gradle assembleRelease -PversionName=$VERSION -PversionCode=${GITHUB_RUN_NUMBER} --no-daemon --console=plain --warning-mode=none 2>&1 | tee release.log
+
+      - name: Release hata ozeti
+        if: failure() && steps.release_build.outcome == 'failure'
+        shell: bash
+        run: |
+          {
+            echo "## Release build hata ozeti"
+            echo '```'
+            grep -n -E "^e: |error:|FAILED|What went wrong|Execution failed|Could not |Missing class|R8|AAPT|Caused by:" release.log | head -60 || true
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
