@@ -5,7 +5,7 @@
         <item name="colorSecondary">@color/colorSecondary</item>
         <item name="colorSecondaryVariant">@color/colorSecondaryVariant</item>
         <item name="colorSurface">@color/colorSurface</item>
-        <item name="colorBackground">@color/colorBackground</item>
+        <item name="android:colorBackground">@color/colorBackground</item>
         <item name="colorError">@color/colorError</item>
         <item name="colorOnPrimary">@color/colorOnPrimary</item>
         <item name="colorOnSecondary">@color/colorOnSecondary</item>
@@ -21,8 +21,6 @@
         <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.RivenAmethyst.Small</item>
         <item name="materialButtonStyle">@style/Widget.RivenAmethyst.Button</item>
         <item name="textInputStyle">@style/Widget.RivenAmethyst.TextInputLayout</item>
-        <item name="chipStyle">@style/Widget.RivenAmethyst.Chip</item>
-        <item name="switchStyle">@style/Widget.RivenAmethyst.Switch</item>
     </style>
 
     <style name="Theme.RivenAmethyst.Game" parent="Theme.RivenAmethyst">
@@ -31,8 +29,6 @@
     </style>
 
     <style name="Theme.RivenAmethyst.Settings" parent="Theme.RivenAmethyst">
-        <item name="windowActionBar">true</item>
-        <item name="windowNoTitle">false</item>
     </style>
 
     <style name="Theme.RivenAmethyst.Dialog" parent="Theme.Material3.Dark.Dialog">
@@ -77,15 +73,5 @@
         <item name="android:textColorHint">@color/riven_text_muted</item>
     </style>
 
-    <style name="Widget.RivenAmethyst.Chip" parent="Widget.Material3.Chip.Entry">
-        <item name="chipBackgroundColor">@color/riven_bg_card</item>
-        <item name="textColor">@color/riven_text_primary</item>
-        <item name="chipStrokeColor">@color/riven_border</item>
-        <item name="chipStrokeWidth">1dp</item>
-    </style>
 
-    <style name="Widget.RivenAmethyst.Switch" parent="Widget.Material3.CompoundButton.Switch">
-        <item name="thumbTint">@color/riven_accent</item>
-        <item name="trackTint">@color/riven_border</item>
-    </style>
 </resources>

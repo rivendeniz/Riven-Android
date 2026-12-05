@@ -16,7 +16,7 @@ class SettingsRepository(private val dao: SettingsDao) {
     suspend fun setString(key: String, value: String) { set(key, value) }
     suspend fun getInt(key: String, default: Int = 0): Int = getOrDefault(key, default.toString()).toIntOrNull() ?: default
     suspend fun setInt(key: String, value: Int) { set(key, value.toString()) }
-    suspend fun getBoolean(key: String, default: Boolean = false): Boolean = getOrDefault(key, default.toString()).toBooleanOrNull() ?: default
+    suspend fun getBoolean(key: String, default: Boolean = false): Boolean = getOrDefault(key, default.toString()).toBooleanStrictOrNull() ?: default
     suspend fun setBoolean(key: String, value: Boolean) { set(key, value.toString()) }
 
     suspend fun getTheme(): String = getOrDefault(SettingsEntity.KEY_THEME, "aqua")

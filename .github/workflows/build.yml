@@ -26,25 +26,30 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-          cache: gradle
 
+      # 'packages: ""' -> cmdline-tools 16+ artık 'tools' paketini bulamiyor (hata buydu).
+      # Platform / build-tools'u Gradle kendisi indirir.
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          api-level: 34
-          ndk-version: '25.2.9519653'
+          packages: ''
 
-      - name: Make gradlew executable
-        run: chmod +x gradlew
+      - name: Accept Android licenses
+        run: yes | sdkmanager --licenses > /dev/null || true
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.4'
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon --console=plain --warning-mode=none
 
       - name: Build Release APK (on tag push)
         if: startsWith(github.ref, 'refs/tags/')
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
-          ./gradlew assembleRelease -PversionName=$VERSION -PversionCode=${GITHUB_RUN_NUMBER} --no-daemon
+          gradle assembleRelease -PversionName=$VERSION -PversionCode=${GITHUB_RUN_NUMBER} --no-daemon --console=plain --warning-mode=none
 
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
@@ -70,21 +75,11 @@ jobs:
           body: |
             ## Riven Amethyst Android ${{ github.ref_name }}
 
-            Minecraft launcher for Android featuring:
-            - ✅ Native Minecraft engine (LWJGL 3, SDL, OpenGL ES/Vulkan)
-            - ✅ Riven Launcher's beautiful responsive UI
-            - ✅ Microsoft + Offline/Cracked login support
-            - ✅ Fabric, Forge, OptiFine, Vanilla instances
-            - ✅ Modrinth & CurseForge mod integration
-            - ✅ Touch controls with gyroscope aiming
-            - ✅ 6 themes with customizable accent colors
-            
             **Installation:**
             1. Download the APK below
             2. Enable "Install unknown apps" for your browser/file manager
             3. Install the APK
-            4. Grant storage permission on first launch
-            
+
             Built from commit: ${{ github.sha }}
           files: app/build/outputs/apk/release/*.apk
         env:

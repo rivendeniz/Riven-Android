@@ -1,9 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:id="@+id/content_frame">
-    <com.riven.amethyst.MinecraftGLSurface android:id="@+id/main_game_render_view" android:layout_width="match_parent" android:layout_height="match_parent" />
-    <com.riven.amethyst.customcontrols.ControlLayout android:id="@+id/main_control_layout" android:layout_width="match_parent" android:layout_height="match_parent" />
-    <com.riven.amethyst.customcontrols.mouse.Touchpad android:id="@+id/main_touchpad" android:layout_width="match_parent" android:layout_height="match_parent" />
-    <com.riven.amethyst.customcontrols.keyboard.TouchCharInput android:id="@+id/mainTouchCharInput" android:layout_width="match_parent" android:layout_height="match_parent" />
-    <com.riven.amethyst.utils.TouchControllerInputView android:id="@+id/touch_controller_input" android:layout_width="match_parent" android:layout_height="match_parent" />
-    <com.riven.amethyst.customcontrols.mouse.HotbarView android:id="@+id/hotbar_view" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" />
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/content_frame"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <SurfaceView
+        android:id="@+id/main_game_render_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <TextView
+        android:id="@+id/game_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:padding="24dp"
+        android:textColor="#e8eefc"
+        android:textSize="16sp" />
 </FrameLayout>
