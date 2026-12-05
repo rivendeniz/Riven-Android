@@ -43,7 +43,32 @@ jobs:
           gradle-version: '8.4'
 
       - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon --console=plain --warning-mode=none
+        id: debug_build
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle assembleDebug --no-daemon --console=plain --warning-mode=none 2>&1 | tee build.log
+
+      - name: Hata ozeti (build basarisizsa)
+        if: failure() && steps.debug_build.outcome == 'failure'
+        shell: bash
+        run: |
+          {
+            echo "## Build hata ozeti"
+            echo '```'
+            grep -n -E "^e: |^w: .*error|error:|FAILED|What went wrong|Execution failed|Could not |AAPT|Manifest merger|Unresolved|cannot find symbol|Caused by:" build.log | head -60 || true
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "-----"
+          tail -n 40 build.log
+
+      - name: Upload build log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          retention-days: 7
 
       - name: Build Release APK (on tag push)
         if: startsWith(github.ref, 'refs/tags/')
