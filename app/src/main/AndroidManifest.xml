@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    package="com.riven.amethyst">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -49,9 +48,7 @@
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode|density|fontScale"
             android:screenOrientation="user"
             android:windowSoftInputMode="adjustResize"
-            android:enableVrMode="@string/gvr_enable_vr_mode"
-            android:resizeableActivity="true"
-            android:supportsPictureInPicture="true">
+            android:resizeableActivity="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -72,7 +69,6 @@
             android:screenOrientation="landscape"
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.RivenAmethyst.Game"
-            android:enableVrMode="@string/gvr_enable_vr_mode"
             android:resizeableActivity="false" />
 
         <activity
@@ -80,17 +76,6 @@
             android:exported="false"
             android:theme="@style/Theme.RivenAmethyst.Settings"
             android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name="com.microsoft.identity.client.BrowserTabActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="msauth" android:host="com.riven.amethyst" android:path="/riven.auth" />
-            </intent-filter>
-        </activity>
 
         <service android:name=".GameService" android:exported="false" android:foregroundServiceType="dataSync" android:stopWithTask="false" />
         <service android:name=".DownloadService" android:exported="false" android:foregroundServiceType="dataSync" />

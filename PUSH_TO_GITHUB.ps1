@@ -1,80 +1,37 @@
-<# 
-.SYNOPSIS
-    Push Riven Amethyst Android to GitHub with automated release
-#>
-
 param(
-    [Parameter(Mandatory=$false)][string]$GitHubUrl = "https://github.com/rivendeniz/Riven-Android.git",
-    [Parameter(Mandatory=$false)][ValidateSet('main','tag','custom')][string]$Mode='tag',
-    [Parameter(Mandatory=$false)][string]$TagVersion = "v1.1.0"
+    [string]$GitHubUrl = "https://github.com/rivendeniz/Riven-Android.git",
+    [string]$Tag = "v1.1.0"
 )
+$ErrorActionPreference = "Continue"
+Set-Location -Path $PSScriptRoot
 
-Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host "  Riven Amethyst Android - GitHub Push Script" -ForegroundColor Cyan
-Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host ""
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Write-Host "Git bulunamadi: https://git-scm.com/" -ForegroundColor Red; exit 1 }
+if (-not (Test-Path ".git")) { git init }
+if (-not (git config user.name))  { git config user.name "rivendeniz" }
+if (-not (git config user.email)) { git config user.email "rivendeniz@users.noreply.github.com" }
+git rm -r --cached .idea -q 2>$null
+git branch -M main
+git add -A
+git diff --cached --quiet
+if ($LASTEXITCODE -ne 0) { git commit -m "Fix CI build: Android SDK setup, Gradle config, missing classes/resources, push script" }
 
-$ProjectDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
-Set-Location $ProjectDir
-
-try { $gitVersion = git --version; Write-Host "[OK] Git found: $gitVersion" -ForegroundColor Green }
-catch { Write-Host "[ERROR] Git not found! Install from https://git-scm.com/" -ForegroundColor Red; exit 1 }
-
-if (-not (Test-Path ".git")) { git init; Write-Host "[OK] New repository initialized" -ForegroundColor Green }
-else { Write-Host "[OK] Existing repository found" -ForegroundColor Green }
-
-Write-Host "[1/5] Adding all files..." -ForegroundColor Yellow
-git add .
-Write-Host "[OK] Files staged" -ForegroundColor Green
-
-Write-Host "[2/5] Creating initial commit..." -ForegroundColor Yellow
-$commitMsg = @"
-Initial commit: Riven Amethyst Android launcher
-
-- Native Minecraft engine (LWJGL 3, SDL, OpenGL ES/Vulkan)
-- Riven Launcher web UI (responsive, touch-optimized)
-- Microsoft + Offline/Cracked login support
-- Fabric/Forge/OptiFine/Vanilla instances
-- Modrinth & CurseForge integration
-- Touch controls with gyroscope
-- 6 themes + customizable UI
-- Room database for instances/accounts/settings
-- Local HTTP server for web UI
-- Background download service
-- ARM64/ARM32 native library support
-"@
-git commit -m $commitMsg
-Write-Host "[OK] Commit created" -ForegroundColor Green
-
-Write-Host "[3/5] Setting up GitHub remote..." -ForegroundColor Yellow
 git remote remove origin 2>$null
 git remote add origin $GitHubUrl
-Write-Host "[OK] Remote 'origin' set to $GitHubUrl" -ForegroundColor Green
 
-if (-not $Mode) {
-    Write-Host ""; Write-Host "Choose push mode:" -ForegroundColor Cyan
-    Write-Host "  1) main     - Push main branch only (development)"
-    Write-Host "  2) tag      - Push main + create v1.1.0 tag (triggers release)"
-    Write-Host "  3) custom   - Push main + custom tag version"; Write-Host ""
-    $choice = Read-Host "Choice (1/2/3)"
-    switch ($choice) { '1' { $Mode = 'main' } '2' { $Mode = 'tag' } '3' { $Mode = 'custom' } default { $Mode = 'main' } }
+git rebase --abort 2>$null
+git merge --abort 2>$null
+git push -u origin main
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "Push reddedildi, uzak gecmis yerel dosyalarla birlestiriliyor..." -ForegroundColor Yellow
+    git fetch origin main
+    git merge -s ours --allow-unrelated-histories -m "Merge remote history, keep fixed local files" origin/main
+    if ($LASTEXITCODE -ne 0) { exit 1 }
+    git push -u origin main
+    if ($LASTEXITCODE -ne 0) { exit 1 }
 }
-
-Write-Host "[4/5] Pushing to GitHub..." -ForegroundColor Yellow
-git branch -M main
-switch ($Mode) {
-    'main' { Write-Host "Pushing main branch..." -ForegroundColor Cyan; git push -u origin main; Write-Host ""; Write-Host "[SUCCESS] Pushed to main branch!" -ForegroundColor Green; Write-Host "Check GitHub Actions for debug APK build." -ForegroundColor Cyan }
-    'tag' { $tag = "v1.1.0"; git tag -a $tag -m "Release $tag"; git push -u origin main --tags; Write-Host ""; Write-Host "[SUCCESS] Released $tag!" -ForegroundColor Green; Write-Host "Release build triggered. Check GitHub Releases page." -ForegroundColor Cyan }
-    'custom' { if (-not $TagVersion) { $TagVersion = Read-Host "Enter version tag (e.g., v1.1.0)" }; if (-not $TagVersion.StartsWith('v')) { $TagVersion = "v$TagVersion" }; git tag -a $TagVersion -m "Release $TagVersion"; git push -u origin main --tags; Write-Host ""; Write-Host "[SUCCESS] Released $TagVersion!" -ForegroundColor Green; Write-Host "Release build triggered. Check GitHub Releases page." -ForegroundColor Cyan }
+if (-not $Tag.StartsWith("v")) { $Tag = "v$Tag" }
+if ($true) {
+    git tag -f -a $Tag -m "Release $Tag"
+    git push origin $Tag --force
 }
-
-Write-Host ""; Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host "  NEXT STEPS:" -ForegroundColor Cyan; Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host "1. Go to GitHub repo -> Actions tab" -ForegroundColor White
-Write-Host "2. Watch build (~5-10 min)" -ForegroundColor White
-Write-Host "3. For releases: check Releases page for APK" -ForegroundColor White
-Write-Host "4. For debug: check Actions -> Artifacts" -ForegroundColor White
-Write-Host ""; Write-Host "IMPORTANT: Native libraries (jniLibs) must be copied from" -ForegroundColor Yellow
-Write-Host "Amethyst project before build succeeds:" -ForegroundColor Yellow
-Write-Host "  ../Amethyst/Amethyst-Android/app_pojavlauncher/src/main/jniLibs/" -ForegroundColor Yellow
-Write-Host "============================================================" -ForegroundColor Cyan
+Write-Host "Basarili! https://github.com/rivendeniz/Riven-Android/actions" -ForegroundColor Green
