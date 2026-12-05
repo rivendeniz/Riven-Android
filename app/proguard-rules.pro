@@ -19,3 +19,8 @@
 -keep class * implements android.os.Parcelable { public static final android.os.Parcelable$Creator *; }
 -keepclassmembers class * implements java.io.Serializable { static final long serialVersionUID; private static final java.io.ObjectStreamField[] serialPersistentFields; !static !transient <fields>; !private <fields>; !private <methods>; private void writeObject(java.io.ObjectOutputStream); private void readObject(java.io.ObjectInputStream); java.lang.Object writeReplace(); java.lang.Object readResolve(); }
 -dontwarn okhttp3.**; -dontwarn okio.**; -dontwarn kotlinx.serialization.**; -dontwarn androidx.room.**; -dontwarn kotlinx.coroutines.**; -dontwarn org.bouncycastle.**; -dontwarn com.microsoft.identity.client.**; -dontwarn org.lwjgl.**; -dontwarn org.libsdl.**; -dontwarn net.kdt.pojavlaunch.**; -dontwarn com.google.gson.**; -dontwarn android.support.v4.**; -dontwarn android.support.v7.**; -dontwarn sun.misc.Unsafe; -keep class com.google.gson.** { *; }
+-dontwarn org.lwjgl.**
+-dontwarn org.libsdl.**
+-dontwarn net.kdt.pojavlaunch.**
+-dontwarn javax.annotation.**
+-dontwarn org.bouncycastle.**

@@ -7,7 +7,6 @@ import com.riven.amethyst.data.AppDatabase
 import com.riven.amethyst.data.repository.InstanceRepository
 import com.riven.amethyst.data.repository.AccountRepository
 import com.riven.amethyst.data.repository.SettingsRepository
-import com.riven.amethyst.services.GameService
 import com.riven.amethyst.utils.FileUtils
 import timber.log.Timber
 
@@ -34,7 +33,6 @@ class RivenApplication : Application() {
         if (BuildConfig.DEBUG) Timber.plant(Timber.DebugTree())
         NativeLoader.initialize(this)
         FileUtils.initializeDirectories(this)
-        GameService.startIfNeeded(this)
         Log.i("RivenAmethyst", "Application initialized")
     }
 }

@@ -1,76 +1,93 @@
 @echo off
+setlocal EnableExtensions
 chcp 65001 >nul
+cd /d "%~dp0"
+
+set "GITHUB_URL=https://github.com/rivendeniz/Riven-Android.git"
+set "BRANCH=main"
+
 echo ============================================================
-echo  Riven Amethyst Android - GitHub Push Script
+echo  Riven Amethyst Android - GitHub Push
 echo ============================================================
 echo.
-set PROJECT_DIR=%~dp0
-cd /d "%PROJECT_DIR%"
 
-echo [1/6] Checking git installation...
+echo [1/6] Git kontrol ediliyor...
 git --version >nul 2>&1
-if errorlevel 1 (echo ERROR: Git not found! Install from https://git-scm.com/ & pause & exit /b 1)
-echo OK
+if errorlevel 1 (
+    echo HATA: Git bulunamadi. https://git-scm.com/ adresinden kurun.
+    goto :fail
+)
 
-echo.
-echo [2/6] Initializing git repository (if needed)...
-if not exist ".git" (git init & echo OK - New repository initialized) else (echo OK - Existing repository found)
+echo [2/6] Repo hazirlaniyor...
+if not exist ".git" git init
+if exist ".git\index.lock" del /f /q ".git\index.lock" >nul 2>&1
+git config user.name >nul 2>&1 || git config user.name "rivendeniz"
+git config user.email >nul 2>&1 || git config user.email "rivendeniz@users.noreply.github.com"
+git config core.autocrlf true
+git rm -r --cached .idea -q >nul 2>&1
+git rebase --abort >nul 2>&1
+git merge --abort >nul 2>&1
+git branch -M %BRANCH%
 
-echo.
-echo [3/6] Adding all files...
-git add .
-echo OK
+echo [3/6] Dosyalar ekleniyor ve commit atiliyor...
+git add -A
+git diff --cached --quiet
+if errorlevel 1 (
+    git commit -m "Fix CI build: Android SDK setup, Gradle config, missing classes/resources, push script"
+    if errorlevel 1 goto :fail
+) else (
+    echo Commit edilecek yeni degisiklik yok.
+)
 
-echo.
-echo [4/6] Creating initial commit...
-git commit -m "Initial commit: Riven Amethyst Android launcher
-
-- Native Minecraft engine (LWJGL 3, SDL, OpenGL ES/Vulkan)
-- Riven Launcher web UI (responsive, touch-optimized)
-- Microsoft + Offline/Cracked login support
-- Fabric/Forge/OptiFine/Vanilla instances
-- Modrinth & CurseForge integration
-- Touch controls with gyroscope
-- 6 themes + customizable UI
-- Room database for instances/accounts/settings
-- Local HTTP server for web UI
-- Background download service
-- ARM64/ARM32 native library support"
-
-echo.
-echo [5/6] Setting up GitHub remote...
-echo.
-set GITHUB_URL=https://github.com/rivendeniz/Riven-Android.git
-git remote remove origin 2>nul
+echo [4/6] GitHub remote ayarlaniyor...
+git remote remove origin >nul 2>&1
 git remote add origin %GITHUB_URL%
-echo Remote 'origin' set to %GITHUB_URL%
+echo origin = %GITHUB_URL%
 
 echo.
-echo [6/6] Pushing to GitHub...
-echo.
-echo Choose push method:
-echo   1) Push main branch only (for development)
-echo   2) Push main + create v1.1.0 tag (triggers release build)
-echo   3) Custom tag version
-echo.
-set /p CHOICE="Choice (1/2/3): "
+echo [5/6] Release surumu
+set "TAG="
+set /p TAG="Surum tag'i (Enter = v1.1.0): "
+if "%TAG%"=="" set "TAG=v1.1.0"
+if /i not "%TAG:~0,1%"=="v" set "TAG=v%TAG%"
+echo Release olusturulacak: %TAG%
 
-if "%CHOICE%"=="1" (git branch -M main & git push -u origin main & echo. & echo Done! Check GitHub Actions for debug APK build.)
-else if "%CHOICE%"=="2" (git branch -M main & git tag -a v1.1.0 -m "Release v1.1.0" & git push -u origin main --tags & echo. & echo Done! Release build triggered. Check GitHub Releases page.)
-else if "%CHOICE%"=="3" (set /p TAG_VER="Enter version (e.g., v1.1.0): " & git branch -M main & git tag -a %TAG_VER% -m "Release %TAG_VER%" & git push -u origin main --tags & echo. & echo Done! Release %TAG_VER% triggered.)
-else (echo Invalid choice. Pushing main branch only... & git branch -M main & git push -u origin main)
+echo.
+echo [6/6] Push ediliyor...
+git push -u origin %BRANCH%
+if errorlevel 1 (
+    echo.
+    echo Push reddedildi. Uzak gecmis alinip yerel dosyalarla birlestiriliyor...
+    echo Cakisma durumunda YEREL ^(duzeltilmis^) dosyalar kazanir.
+    git fetch origin %BRANCH%
+    if errorlevel 1 goto :fail
+    git merge -s ours --allow-unrelated-histories -m "Merge remote history, keep fixed local files" origin/%BRANCH%
+    if errorlevel 1 goto :fail
+    git push -u origin %BRANCH%
+    if errorlevel 1 goto :fail
+)
+
+git tag -f -a %TAG% -m "Release %TAG%"
+git push origin %TAG% --force
+if errorlevel 1 goto :fail
 
 echo.
 echo ============================================================
-echo  NEXT STEPS:
-echo ============================================================
-echo 1. Go to your GitHub repo -> Actions tab
-echo 2. Watch the build (takes ~5-10 minutes)
-echo 3. For releases: check Releases page for APK
-echo 4. For debug: check Actions -> Artifacts
-echo.
-echo NOTE: Native libraries (jniLibs) must be copied from
-echo       Amethyst project before build succeeds.
-echo       Path: ../Amethyst/Amethyst-Android/app_pojavlauncher/src/main/jniLibs/
+echo  BASARILI!
+echo  Release build basladi (~5-10 dk). APK burada cikacak:
+echo  https://github.com/rivendeniz/Riven-Android/releases
+echo  Build durumu: https://github.com/rivendeniz/Riven-Android/actions
 echo ============================================================
 pause
+exit /b 0
+
+:fail
+echo.
+echo ============================================================
+echo  HATA olustu. Yukaridaki mesaji kontrol edin.
+echo  - Sifre sorarsa: GitHub Personal Access Token kullanin
+echo    (Settings ^> Developer settings ^> Tokens, "repo" yetkisi)
+echo  - Repo adini kontrol edin: %GITHUB_URL%
+echo ============================================================
+pause
+exit /b 1

@@ -1,13 +1,21 @@
 package com.riven.amethyst
 
 import android.content.Context
+import android.net.Uri
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import com.riven.amethyst.data.entity.InstanceEntity
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import java.io.File
 import java.io.OutputStream
 import java.net.InetSocketAddress
@@ -67,27 +75,28 @@ class LocalHttpServer(private val context: Context, private val token: String, p
         if (parts.size < 3) return null
         val method = parts[0]
         val fullPath = parts[1]
-        val (path, queryString) = fullPath.split("?", limit = 2).let { (it.first(), it.getOrElse(1) { "" }) }
-        val query = parseQuery(queryString)
+        val pathAndQuery = fullPath.split("?", limit = 2)
+        val path = pathAndQuery[0]
+        val query = parseQuery(pathAndQuery.getOrElse(1) { "" })
         val headers = mutableMapOf<String, String>()
-        var line: String
         while (true) {
-            line = reader.readLine()
+            val line = reader.readLine()
             if (line == null || line.isEmpty()) break
             val idx = line.indexOf(':')
             if (idx > 0) headers[line.substring(0, idx).lowercase()] = line.substring(idx + 1).trim()
         }
-        val contentLength = headers["content-length"]?.toIntOrNull() ?: 0
+        val contentLength = (headers["content-length"]?.toIntOrNull() ?: 0).coerceIn(0, 5_000_000)
         var body: String? = null
         if (contentLength > 0) {
-            val bodyBytes = ByteArray(contentLength)
+            // Aynı reader'dan karakter olarak oku (header okurken buffer'a alınmış veriyi kaybetmemek için).
+            val chars = CharArray(contentLength)
             var read = 0
             while (read < contentLength) {
-                val n = input.read(bodyBytes, read, contentLength - read)
+                val n = reader.read(chars, read, contentLength - read)
                 if (n <= 0) break
                 read += n
             }
-            body = String(bodyBytes, 0, read, StandardCharsets.UTF_8)
+            body = String(chars, 0, read)
         }
         return HttpRequest(method, path, headers, body, query)
     }
@@ -148,9 +157,9 @@ class LocalHttpServer(private val context: Context, private val token: String, p
     }
 
     private fun apiState(): HttpResponse {
-        val account = RivenApplication.getInstance().accountRepository.getPrimary()
+        val account = runBlocking { RivenApplication.getInstance().accountRepository.getPrimary() }
         val json = JsonObject(mapOf(
-            "status" to JsonPrimitive("Ready"), "progress" to JsonPrimitive(0.0), "preparing" to JsonPrimitive(null),
+            "status" to JsonPrimitive("Ready"), "progress" to JsonPrimitive(0.0), "preparing" to JsonNull,
             "running" to JsonArray(emptyList()), "account" to JsonObject(mapOf(
                 "has_session" to JsonPrimitive(account != null), "name" to JsonPrimitive(account?.username ?: "Player"),
                 "mode" to JsonPrimitive(account?.type ?: "offline"), "offline_name" to JsonPrimitive(account?.username ?: "Player")
@@ -159,20 +168,47 @@ class LocalHttpServer(private val context: Context, private val token: String, p
             "game_theme" to JsonPrimitive("auto"), "ui_accent" to JsonPrimitive("#22d3ee"),
             "ui_glass" to JsonPrimitive(62), "ui_hud" to JsonPrimitive(true),
             "update" to JsonObject(mapOf("state" to JsonPrimitive("idle"))),
-            "app_version" to JsonPrimitive("1.1.0"), "mobile" to JsonPrimitive(true), "crash" to JsonPrimitive(null)
+            "app_version" to JsonPrimitive("1.1.0"), "mobile" to JsonPrimitive(true), "crash" to JsonNull
         ))
         return HttpResponse(200, mapOf("Content-Type" to "application/json"), json.toString().toByteArray(StandardCharsets.UTF_8))
     }
 
     private fun apiInstances(request: HttpRequest): HttpResponse = when (request.method) {
-        "GET" -> HttpResponse(200, mapOf("Content-Type" to "application/json"), JsonObject(mapOf("instances" to JsonArray(emptyList()))).toString().toByteArray(StandardCharsets.UTF_8))
-        "POST" -> HttpResponse(200, mapOf("Content-Type" to "application/json"), "{\"instance\":{}}".toByteArray())
+        "GET" -> {
+            val list = runBlocking { RivenApplication.getInstance().instanceRepository.getAll().first() }
+            val arr = org.json.JSONArray()
+            list.forEach { arr.put(instanceToJson(it)) }
+            val json = org.json.JSONObject().put("instances", arr).toString()
+            HttpResponse(200, mapOf("Content-Type" to "application/json"), json.toByteArray(StandardCharsets.UTF_8))
+        }
+        "POST" -> {
+            val repo = RivenApplication.getInstance().instanceRepository
+            val b = org.json.JSONObject(request.body ?: "{}")
+            val entity = InstanceEntity(
+                id = repo.generateId(),
+                name = b.optString("name", "New instance"),
+                mcVersion = b.optString("mc_version", b.optString("mcVersion", "1.21.1")),
+                loader = b.optString("loader", "vanilla"),
+                loaderVersion = b.optString("loader_version", "").ifBlank { null },
+                ram = b.optInt("ram", 2048)
+            )
+            runBlocking { repo.create(entity) }
+            val json = org.json.JSONObject().put("instance", instanceToJson(entity)).toString()
+            HttpResponse(200, mapOf("Content-Type" to "application/json"), json.toByteArray(StandardCharsets.UTF_8))
+        }
         else -> HttpResponse(405, mapOf(), "".toByteArray())
+    }
+
+    private fun instanceToJson(i: InstanceEntity): org.json.JSONObject = org.json.JSONObject().apply {
+        put("id", i.id); put("name", i.name); put("mc_version", i.mcVersion); put("loader", i.loader)
+        put("loader_version", i.loaderVersion ?: ""); put("ram", i.ram); put("icon", i.iconKey)
+        put("color", i.color); put("last_played", i.lastPlayed); put("play_time", i.playTime)
+        put("mods", i.modCount); put("favorite", i.isFavorite)
     }
 
     private fun apiInstance(request: HttpRequest): HttpResponse = HttpResponse(404, mapOf(), "".toByteArray())
     private fun apiAccount(): HttpResponse {
-        val account = RivenApplication.getInstance().accountRepository.getPrimary()
+        val account = runBlocking { RivenApplication.getInstance().accountRepository.getPrimary() }
         val json = account?.let { JsonObject(mapOf("has_session" to JsonPrimitive(true), "name" to JsonPrimitive(it.username), "mode" to JsonPrimitive(it.type), "offline_name" to JsonPrimitive(it.username), "client_id" to JsonPrimitive(""), "client_id_baked" to JsonPrimitive(false), "keyring" to JsonPrimitive(true))) }
             ?: JsonObject(mapOf("has_session" to JsonPrimitive(false), "name" to JsonPrimitive("Player"), "mode" to JsonPrimitive("offline"), "offline_name" to JsonPrimitive("Player"), "client_id" to JsonPrimitive(""), "client_id_baked" to JsonPrimitive(false), "keyring" to JsonPrimitive(true)))
         return HttpResponse(200, mapOf("Content-Type" to "application/json"), json.toString().toByteArray(StandardCharsets.UTF_8))

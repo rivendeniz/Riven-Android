@@ -21,28 +21,26 @@ class AccountRepository(private val dao: AccountDao, private val context: Contex
         private const val AES_GCM = "AES/GCM/NoPadding"
         private const val TAG_LEN = 128
     }
-    private val cipher: Cipher by lazy { initCipher() }
 
-    private fun initCipher(): Cipher {
+    private fun ensureKey() {
         val ks = KeyStore.getInstance(KEYSTORE).apply { load(null) }
-        var key = ks.getKey(ALIAS, null) as SecretKey?
-        if (key == null) {
+        if (ks.getKey(ALIAS, null) == null) {
             KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, KEYSTORE).apply {
                 init(KeyGenParameterSpec.Builder(ALIAS, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
                     .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
                     .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-                    .setRandomizedEncryptionRequired(true).build())
-                key = generateKey()
+                    .build())
+                generateKey()
             }
         }
-        return Cipher.getInstance(AES_GCM).apply { init(Cipher.ENCRYPT_MODE, key!!) }
     }
 
     private fun encrypt(data: String): String = try {
-        val iv = ByteArray(12); java.security.SecureRandom().nextBytes(iv)
+        ensureKey()
         val c = Cipher.getInstance(AES_GCM)
         val k = KeyStore.getInstance(KEYSTORE).apply { load(null) }.getKey(ALIAS, null) as SecretKey
-        c.init(Cipher.ENCRYPT_MODE, k, GCMParameterSpec(TAG_LEN, iv))
+        c.init(Cipher.ENCRYPT_MODE, k)
+        val iv = c.iv
         val enc = c.doFinal(data.toByteArray())
         val combined = ByteArray(iv.size + enc.size)
         System.arraycopy(iv, 0, combined, 0, iv.size)
