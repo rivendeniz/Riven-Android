@@ -4,9 +4,9 @@
 #>
 
 param(
-    [Parameter(Mandatory=$false)][string]$GitHubUrl,
-    [Parameter(Mandatory=$false)][ValidateSet('main','tag','custom')][string]$Mode='main',
-    [Parameter(Mandatory=$false)][string]$TagVersion
+    [Parameter(Mandatory=$false)][string]$GitHubUrl = "https://github.com/rivendeniz/Riven-Android.git",
+    [Parameter(Mandatory=$false)][ValidateSet('main','tag','custom')][string]$Mode='tag',
+    [Parameter(Mandatory=$false)][string]$TagVersion = "v1.1.0"
 )
 
 Write-Host "============================================================" -ForegroundColor Cyan
@@ -47,13 +47,14 @@ git commit -m $commitMsg
 Write-Host "[OK] Commit created" -ForegroundColor Green
 
 Write-Host "[3/5] Setting up GitHub remote..." -ForegroundColor Yellow
-if (-not $GitHubUrl) { $GitHubUrl = Read-Host "Enter GitHub repository URL (https://github.com/USER/REPO.git)" }
-if ($GitHubUrl) { git remote remove origin 2>$null; git remote add origin $GitHubUrl; Write-Host "[OK] Remote 'origin' set to $GitHubUrl" -ForegroundColor Green } else { git remote -v }
+git remote remove origin 2>$null
+git remote add origin $GitHubUrl
+Write-Host "[OK] Remote 'origin' set to $GitHubUrl" -ForegroundColor Green
 
 if (-not $Mode) {
     Write-Host ""; Write-Host "Choose push mode:" -ForegroundColor Cyan
     Write-Host "  1) main     - Push main branch only (development)"
-    Write-Host "  2) tag      - Push main + create v1.0.0 tag (triggers release)"
+    Write-Host "  2) tag      - Push main + create v1.1.0 tag (triggers release)"
     Write-Host "  3) custom   - Push main + custom tag version"; Write-Host ""
     $choice = Read-Host "Choice (1/2/3)"
     switch ($choice) { '1' { $Mode = 'main' } '2' { $Mode = 'tag' } '3' { $Mode = 'custom' } default { $Mode = 'main' } }
@@ -63,8 +64,8 @@ Write-Host "[4/5] Pushing to GitHub..." -ForegroundColor Yellow
 git branch -M main
 switch ($Mode) {
     'main' { Write-Host "Pushing main branch..." -ForegroundColor Cyan; git push -u origin main; Write-Host ""; Write-Host "[SUCCESS] Pushed to main branch!" -ForegroundColor Green; Write-Host "Check GitHub Actions for debug APK build." -ForegroundColor Cyan }
-    'tag' { $tag = "v1.0.0"; git tag -a $tag -m "Release $tag"; git push -u origin main --tags; Write-Host ""; Write-Host "[SUCCESS] Released $tag!" -ForegroundColor Green; Write-Host "Release build triggered. Check GitHub Releases page." -ForegroundColor Cyan }
-    'custom' { if (-not $TagVersion) { $TagVersion = Read-Host "Enter version tag (e.g., v1.0.0)" }; if (-not $TagVersion.StartsWith('v')) { $TagVersion = "v$TagVersion" }; git tag -a $TagVersion -m "Release $TagVersion"; git push -u origin main --tags; Write-Host ""; Write-Host "[SUCCESS] Released $TagVersion!" -ForegroundColor Green; Write-Host "Release build triggered. Check GitHub Releases page." -ForegroundColor Cyan }
+    'tag' { $tag = "v1.1.0"; git tag -a $tag -m "Release $tag"; git push -u origin main --tags; Write-Host ""; Write-Host "[SUCCESS] Released $tag!" -ForegroundColor Green; Write-Host "Release build triggered. Check GitHub Releases page." -ForegroundColor Cyan }
+    'custom' { if (-not $TagVersion) { $TagVersion = Read-Host "Enter version tag (e.g., v1.1.0)" }; if (-not $TagVersion.StartsWith('v')) { $TagVersion = "v$TagVersion" }; git tag -a $TagVersion -m "Release $TagVersion"; git push -u origin main --tags; Write-Host ""; Write-Host "[SUCCESS] Released $TagVersion!" -ForegroundColor Green; Write-Host "Release build triggered. Check GitHub Releases page." -ForegroundColor Cyan }
 }
 
 Write-Host ""; Write-Host "============================================================" -ForegroundColor Cyan

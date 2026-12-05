@@ -40,24 +40,24 @@ git commit -m "Initial commit: Riven Amethyst Android launcher
 echo.
 echo [5/6] Setting up GitHub remote...
 echo.
-echo Enter your GitHub repository URL (e.g., https://github.com/USERNAME/RivenAmethystAndroid.git)
-echo Or press Enter if already configured:
-set /p GITHUB_URL="GitHub URL: "
-if not "%GITHUB_URL%"=="" (git remote remove origin 2>nul & git remote add origin %GITHUB_URL% & echo Remote 'origin' set to %GITHUB_URL%) else (git remote -v)
+set GITHUB_URL=https://github.com/rivendeniz/Riven-Android.git
+git remote remove origin 2>nul
+git remote add origin %GITHUB_URL%
+echo Remote 'origin' set to %GITHUB_URL%
 
 echo.
 echo [6/6] Pushing to GitHub...
 echo.
 echo Choose push method:
 echo   1) Push main branch only (for development)
-echo   2) Push main + create v1.0.0 tag (triggers release build)
+echo   2) Push main + create v1.1.0 tag (triggers release build)
 echo   3) Custom tag version
 echo.
 set /p CHOICE="Choice (1/2/3): "
 
 if "%CHOICE%"=="1" (git branch -M main & git push -u origin main & echo. & echo Done! Check GitHub Actions for debug APK build.)
-else if "%CHOICE%"=="2" (git branch -M main & git tag -a v1.0.0 -m "Release v1.0.0" & git push -u origin main --tags & echo. & echo Done! Release build triggered. Check GitHub Releases page.)
-else if "%CHOICE%"=="3" (set /p TAG_VER="Enter version (e.g., v1.0.0): " & git branch -M main & git tag -a %TAG_VER% -m "Release %TAG_VER%" & git push -u origin main --tags & echo. & echo Done! Release %TAG_VER% triggered.)
+else if "%CHOICE%"=="2" (git branch -M main & git tag -a v1.1.0 -m "Release v1.1.0" & git push -u origin main --tags & echo. & echo Done! Release build triggered. Check GitHub Releases page.)
+else if "%CHOICE%"=="3" (set /p TAG_VER="Enter version (e.g., v1.1.0): " & git branch -M main & git tag -a %TAG_VER% -m "Release %TAG_VER%" & git push -u origin main --tags & echo. & echo Done! Release %TAG_VER% triggered.)
 else (echo Invalid choice. Pushing main branch only... & git branch -M main & git push -u origin main)
 
 echo.

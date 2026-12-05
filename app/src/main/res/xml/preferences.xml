@@ -45,7 +45,7 @@
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/category_about" android:key="about_category">
-        <Preference android:key="pref_version" android:title="@string/version" android:summary="1.0.0" android:icon="@drawable/ic_info" />
+        <Preference android:key="pref_version" android:title="@string/version" android:summary="1.1.0" android:icon="@drawable/ic_info" />
         <Preference android:key="pref_licenses" android:title="@string/licenses" android:summary="@string/licenses_summary" android:icon="@drawable/ic_license" />
         <Preference android:key="pref_github" android:title="@string/github" android:summary="@string/github_summary" android:icon="@drawable/ic_github" />
         <Preference android:key="pref_discord" android:title="@string/discord" android:summary="@string/discord_summary" android:icon="@drawable/ic_discord" />

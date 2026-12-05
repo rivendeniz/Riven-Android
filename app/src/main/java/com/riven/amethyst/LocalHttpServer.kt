@@ -159,7 +159,7 @@ class LocalHttpServer(private val context: Context, private val token: String, p
             "game_theme" to JsonPrimitive("auto"), "ui_accent" to JsonPrimitive("#22d3ee"),
             "ui_glass" to JsonPrimitive(62), "ui_hud" to JsonPrimitive(true),
             "update" to JsonObject(mapOf("state" to JsonPrimitive("idle"))),
-            "app_version" to JsonPrimitive("1.0.0"), "mobile" to JsonPrimitive(true), "crash" to JsonPrimitive(null)
+            "app_version" to JsonPrimitive("1.1.0"), "mobile" to JsonPrimitive(true), "crash" to JsonPrimitive(null)
         ))
         return HttpResponse(200, mapOf("Content-Type" to "application/json"), json.toString().toByteArray(StandardCharsets.UTF_8))
     }
