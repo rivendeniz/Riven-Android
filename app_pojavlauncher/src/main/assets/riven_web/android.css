@@ -1,0 +1,11 @@
+html.android, html.android body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+html.android input, html.android textarea { -webkit-user-select: text; user-select: text; }
+html.android .winctl { display: none !important; }
+html.android.lite * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.rv-card { max-width: none; }
+.rv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 16px; margin: 0; }
+.rv-k { opacity: .65; font-size: 12px; }
+.rv-v { font-weight: 600; font-size: 14px; }
+.rv-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.rv-acc { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.05); }
+.rv-acc b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
