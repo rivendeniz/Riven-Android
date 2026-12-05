@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content xmlns:android="http://schemas.android.com/apk/res/android">
+    <include domain="sharedpref" path="." />
+    <include domain="database" path="." />
+    <include domain="files" path="." />
+    <exclude domain="files" path="cache/" />
+    <exclude domain="files" path="crash-reports/" />
+    <exclude domain="files" path="controlmap/" />
+    <exclude domain="files" path="runtimes/" />
+</full-backup-content>

@@ -1,0 +1,60 @@
+<resources>
+    <color name="riven_bg_dark">#0d1226</color>
+    <color name="riven_bg_card">#141d33</color>
+    <color name="riven_bg_card_hover">#1a2540</color>
+    <color name="riven_bg_input">#0d1226</color>
+    <color name="riven_border">#1e2d4a</color>
+    <color name="riven_border_focus">#22d3ee</color>
+    <color name="riven_text_primary">#e8eefc</color>
+    <color name="riven_text_secondary">#94a3b8</color>
+    <color name="riven_text_muted">#64748b</color>
+    <color name="riven_accent">#22d3ee</color>
+    <color name="riven_accent_hover">#0891b2</color>
+    <color name="riven_accent_light">#22d3ee33</color>
+    <color name="riven_green">#22c55e</color>
+    <color name="riven_red">#ef4444</color>
+    <color name="riven_orange">#f59e0b</color>
+    <color name="riven_purple">#a855f7</color>
+    <color name="riven_pink">#ec4899</color>
+
+    <color name="theme_aqua">#22d3ee</color>
+    <color name="theme_green">#22c55e</color>
+    <color name="theme_blue">#3b82f6</color>
+    <color name="theme_purple">#a855f7</color>
+    <color name="theme_pink">#ec4899</color>
+    <color name="theme_orange">#f59e0b</color>
+    <color name="theme_red">#ef4444</color>
+
+    <color name="gradient_start_aqua">#22d3ee</color>
+    <color name="gradient_end_aqua">#0891b2</color>
+    <color name="gradient_start_green">#22c55e</color>
+    <color name="gradient_end_green">#16a34a</color>
+    <color name="gradient_start_blue">#3b82f6</color>
+    <color name="gradient_end_blue">#2563eb</color>
+    <color name="gradient_start_purple">#a855f7</color>
+    <color name="gradient_end_purple">#9333ea</color>
+    <color name="gradient_start_pink">#ec4899</color>
+    <color name="gradient_end_pink">#db2777</color>
+    <color name="gradient_start_orange">#f59e0b</color>
+    <color name="gradient_end_orange">#d97706</color>
+    <color name="gradient_start_red">#ef4444</color>
+    <color name="gradient_end_red">#dc2626</color>
+
+    <color name="status_online">#22c55e</color>
+    <color name="status_offline">#64748b</color>
+    <color name="status_busy">#f59e0b</color>
+    <color name="status_error">#ef4444</color>
+
+    <color name="colorPrimary">#22d3ee</color>
+    <color name="colorPrimaryVariant">#0891b2</color>
+    <color name="colorSecondary">#a855f7</color>
+    <color name="colorSecondaryVariant">#9333ea</color>
+    <color name="colorSurface">#141d33</color>
+    <color name="colorBackground">#0d1226</color>
+    <color name="colorError">#ef4444</color>
+    <color name="colorOnPrimary">#0d1226</color>
+    <color name="colorOnSecondary">#ffffff</color>
+    <color name="colorOnSurface">#e8eefc</color>
+    <color name="colorOnBackground">#e8eefc</color>
+    <color name="colorOnError">#ffffff</color>
+</resources>

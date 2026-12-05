@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/category_account" android:key="account_category">
+        <Preference android:key="pref_account_manage" android:title="@string/manage_accounts" android:summary="@string/manage_accounts_summary" android:icon="@drawable/ic_account" />
+        <Preference android:key="pref_account_add_microsoft" android:title="@string/add_microsoft_account" android:summary="@string/add_microsoft_account_summary" android:icon="@drawable/ic_microsoft" />
+        <Preference android:key="pref_account_add_offline" android:title="@string/add_offline_account" android:summary="@string/add_offline_account_summary" android:icon="@drawable/ic_offline" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/category_appearance" android:key="appearance_category">
+        <ListPreference android:key="pref_theme" android:title="@string/theme" android:summary="@string/theme_summary" android:entries="@array/theme_entries" android:entryValues="@array/theme_values" android:defaultValue="aqua" android:icon="@drawable/ic_palette" />
+        <ListPreference android:key="pref_accent_color" android:title="@string/accent_color" android:summary="@string/accent_color_summary" android:entries="@array/accent_entries" android:entryValues="@array/accent_values" android:defaultValue="#22d3ee" android:icon="@drawable/ic_color" />
+        <ListPreference android:key="pref_language" android:title="@string/language" android:summary="@string/language_summary" android:entries="@array/language_entries" android:entryValues="@array/language_values" android:defaultValue="tr" android:icon="@drawable/ic_language" />
+        <SeekBarPreference android:key="pref_ui_glass_opacity" android:title="@string/ui_glass_opacity" android:summary="@string/ui_glass_opacity_summary" android:defaultValue="62" android:min="0" android:max="100" android:icon="@drawable/ic_opacity" />
+        <SwitchPreferenceCompat android:key="pref_ui_hud" android:title="@string/ui_hud" android:summary="@string/ui_hud_summary" android:defaultValue="true" android:icon="@drawable/ic_hud" />
+        <SwitchPreferenceCompat android:key="pref_game_theme_auto" android:title="@string/game_theme_auto" android:summary="@string/game_theme_auto_summary" android:defaultValue="true" android:icon="@drawable/ic_auto_theme" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/category_game" android:key="game_category">
+        <ListPreference android:key="pref_default_ram" android:title="@string/default_ram" android:summary="@string/default_ram_summary" android:entries="@array/ram_entries" android:entryValues="@array/ram_values" android:defaultValue="2048" android:icon="@drawable/ic_ram" />
+        <ListPreference android:key="pref_default_loader" android:title="@string/default_loader" android:summary="@string/default_loader_summary" android:entries="@array/loader_entries" android:entryValues="@array/loader_values" android:defaultValue="fabric" android:icon="@drawable/ic_loader" />
+        <EditTextPreference android:key="pref_java_args" android:title="@string/custom_java_args" android:summary="@string/custom_java_args_summary" android:dialogTitle="@string/custom_java_args" android:icon="@drawable/ic_terminal" />
+        <SwitchPreferenceCompat android:key="pref_auto_update" android:title="@string/auto_update" android:summary="@string/auto_update_summary" android:defaultValue="true" android:icon="@drawable/ic_update" />
+        <SwitchPreferenceCompat android:key="pref_show_console" android:title="@string/show_console" android:summary="@string/show_console_summary" android:defaultValue="false" android:icon="@drawable/ic_console" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/category_touch" android:key="touch_category">
+        <SwitchPreferenceCompat android:key="pref_touch_controls" android:title="@string/touch_controls" android:summary="@string/touch_controls_summary" android:defaultValue="true" android:icon="@drawable/ic_touch" />
+        <SwitchPreferenceCompat android:key="pref_gyro_enabled" android:title="@string/gyro_enabled" android:summary="@string/gyro_enabled_summary" android:defaultValue="false" android:icon="@drawable/ic_gyro" />
+        <SwitchPreferenceCompat android:key="pref_virtual_mouse" android:title="@string/virtual_mouse" android:summary="@string/virtual_mouse_summary" android:defaultValue="false" android:icon="@drawable/ic_mouse" />
+        <Preference android:key="pref_custom_controls" android:title="@string/custom_controls" android:summary="@string/custom_controls_summary" android:icon="@drawable/ic_gamepad" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/category_graphics" android:key="graphics_category">
+        <ListPreference android:key="pref_renderer" android:title="@string/renderer" android:summary="@string/renderer_summary" android:entries="@array/renderer_entries" android:entryValues="@array/renderer_values" android:defaultValue="auto" android:icon="@drawable/ic_graphics" />
+        <SwitchPreferenceCompat android:key="pref_use_angle" android:title="@string/use_angle" android:summary="@string/use_angle_summary" android:defaultValue="false" android:icon="@drawable/ic_angle" />
+        <SwitchPreferenceCompat android:key="pref_force_gles" android:title="@string/force_gles" android:summary="@string/force_gles_summary" android:defaultValue="false" android:icon="@drawable/ic_gles" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/category_advanced" android:key="advanced_category">
+        <EditTextPreference android:key="pref_curseforge_api_key" android:title="@string/curseforge_api_key" android:summary="@string/curseforge_api_key_summary" android:dialogTitle="@string/curseforge_api_key" android:icon="@drawable/ic_key" />
+        <EditTextPreference android:key="pref_microsoft_client_id" android:title="@string/microsoft_client_id" android:summary="@string/microsoft_client_id_summary" android:dialogTitle="@string/microsoft_client_id" android:icon="@drawable/ic_client_id" />
+        <Preference android:key="pref_clear_cache" android:title="@string/clear_cache" android:summary="@string/clear_cache_summary" android:icon="@drawable/ic_clear" />
+        <Preference android:key="pref_reset_settings" android:title="@string/reset_settings" android:summary="@string/reset_settings_summary" android:icon="@drawable/ic_reset" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/category_about" android:key="about_category">
+        <Preference android:key="pref_version" android:title="@string/version" android:summary="1.0.0" android:icon="@drawable/ic_info" />
+        <Preference android:key="pref_licenses" android:title="@string/licenses" android:summary="@string/licenses_summary" android:icon="@drawable/ic_license" />
+        <Preference android:key="pref_github" android:title="@string/github" android:summary="@string/github_summary" android:icon="@drawable/ic_github" />
+        <Preference android:key="pref_discord" android:title="@string/discord" android:summary="@string/discord_summary" android:icon="@drawable/ic_discord" />
+    </PreferenceCategory>
+</PreferenceScreen>
