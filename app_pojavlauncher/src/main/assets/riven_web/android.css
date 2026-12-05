@@ -19,3 +19,59 @@ html.android body { padding: env(safe-area-inset-top) env(safe-area-inset-right)
   html.android .modal, html.android .panel { max-width: 100%; }
 }
 @media (max-width: 760px) { html.android .rv-card { padding: 14px; } }
+
+/* ================= Telefon düzeni (body.mob) =================
+   Dikey: sol çubuk alta iner, ekrana sığar (yatay kaydırılabilir). Yatay: çubuk solda, küçük. */
+body.mob { overflow: hidden; }
+body.mob .app { box-sizing: border-box; height: 100%; padding: 0; gap: 0; }
+body.mob .content { min-width: 0; min-height: 0; overflow-x: hidden; overflow-y: auto; }
+body.mob .topbar, body.mob .statusbar { border-radius: 0; min-width: 0; }
+body.mob .rail { border-radius: 0; box-sizing: border-box; scrollbar-width: none; }
+body.mob .rail::-webkit-scrollbar { display: none; }
+body.mob .rail .logo, body.mob .rail .rail-sep, body.mob .rail .spacer, body.mob .rail .rail-toggle { display: none !important; }
+body.mob .rail .rail-bottom, body.mob .rail.expanded .rail-bottom {
+  max-height: none !important; opacity: 1 !important; transform: none !important; visibility: visible !important;
+  pointer-events: auto !important; overflow: visible !important; margin: 0 !important; flex: none; }
+body.mob .rail .rail-instances { flex: none; padding: 0; overflow: visible; min-height: 0; }
+body.mob .rail .rail-btn, body.mob .rail .rail-inst, body.mob .rail .rail-add { flex: none; min-height: 0 !important; }
+body.mob .rail .rail-btn svg { width: 20px; height: 20px; }
+
+/* ---- DİKEY: alt çubuk ---- */
+@media (orientation: portrait) {
+  body.mob .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: 50px minmax(0, 1fr) 28px 58px; }
+  body.mob .topbar { grid-column: 1; grid-row: 1; padding: 0 10px; }
+  body.mob .content { grid-column: 1; grid-row: 2; padding: 12px 12px 8px; }
+  body.mob .statusbar { grid-column: 1; grid-row: 3; padding: 0 12px; gap: 10px; font-size: 11px; }
+  body.mob .rail { grid-column: 1; grid-row: 4; flex-direction: row; align-items: center; justify-content: flex-start;
+    gap: 8px; padding: 6px 10px; border-right: 0; border-top: 1px solid var(--line);
+    overflow-x: auto; overflow-y: hidden; }
+  body.mob .rail .rail-bottom { order: -1; flex-direction: row; gap: 8px; }
+  body.mob .rail .rail-instances, body.mob .rail.expanded .rail-instances { flex-direction: row; gap: 8px; width: auto; overflow: visible; }
+  body.mob .rail .rail-btn, body.mob .rail .rail-inst, body.mob .rail .rail-add { width: 42px !important; height: 42px !important; }
+  body.mob .rail .rail-inst.active::before, body.mob .rail .rail-btn.active::before {
+    left: 22%; right: 22%; top: auto; bottom: -5px; width: auto; height: 3px; transform: none; border-radius: 3px 3px 0 0; }
+  body.mob .cards { grid-template-columns: 1fr !important; }
+  body.mob .page-head h1 { font-size: 22px; }
+  body.mob .update-bar { bottom: 94px; }
+}
+
+/* ---- YATAY: solda dar ve küçük çubuk ---- */
+@media (orientation: landscape) {
+  body.mob .app { grid-template-columns: 46px minmax(0, 1fr); grid-template-rows: 38px minmax(0, 1fr) 24px; }
+  body.mob .rail { grid-column: 1; grid-row: 1 / 4; flex-direction: column; align-items: center; justify-content: flex-start;
+    gap: 4px; padding: 4px 0; border-right: 1px solid var(--line); border-top: 0; overflow-x: hidden; overflow-y: auto; }
+  body.mob .rail .rail-bottom { order: 0; flex-direction: column; gap: 4px; margin-top: auto !important; }
+  body.mob .rail .rail-instances, body.mob .rail.expanded .rail-instances { flex-direction: column; gap: 4px; width: auto; overflow: visible; }
+  body.mob .rail .rail-btn, body.mob .rail .rail-inst, body.mob .rail .rail-add { width: 32px !important; height: 32px !important; }
+  body.mob .rail .rail-inst { border-radius: 10px; }
+  body.mob .rail .rail-btn svg { width: 17px; height: 17px; }
+  body.mob .rail .rail-inst.active::before, body.mob .rail .rail-btn.active::before { left: -8px; width: 3px; height: 18px; top: 50%; bottom: auto; right: auto; transform: translateY(-50%); }
+  body.mob .topbar { grid-column: 2; grid-row: 1; padding: 0 10px; }
+  body.mob .content { grid-column: 2; grid-row: 2; padding: 8px 14px 8px; }
+  body.mob .statusbar { grid-column: 2; grid-row: 3; padding: 0 12px; gap: 10px; font-size: 10.5px; }
+  body.mob .page-head h1 { font-size: 19px; }
+  body.mob .page-head .sub { font-size: 12px; }
+  body.mob .btn { padding-top: 6px; padding-bottom: 6px; font-size: 13px; }
+  body.mob .btn.big { padding-top: 9px; padding-bottom: 9px; }
+  body.mob .update-bar { bottom: 34px; }
+}

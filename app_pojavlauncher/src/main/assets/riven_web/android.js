@@ -2,6 +2,11 @@
 (function () {
   'use strict';
   document.documentElement.classList.add('android');
+  // Telefon düzeni: size.css / home-glass.css masaüstü kuralları body:not(.mob) ile yazılmış; bu sınıf olmadan yan çubuk ve ızgara bozuluyordu.
+  (function () {
+    const add = function () { if (document.body) document.body.classList.add('mob'); };
+    if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
+  })();
   const pending = new Map();
   let seq = 0;
   window.__rivenCb = function (id, code, body) {
