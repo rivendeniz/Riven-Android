@@ -1,0 +1,56 @@
+# Gradle
+.gradle/
+build/
+*/build/
+*/build.gradle.kts.d/
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+*.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local properties
+local.properties
+
+# Keystore
+*.jks
+*.keystore
+aamc_upload.jks
+debug.keystore
+
+# Build outputs
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Native libs (large, copy from Amethyst)
+app/src/main/jniLibs/
+
+# Logs
+*.log
+
+# Temp
+tmp/
+temp/
+*.tmp
+
+# Cache
+.caches/
+*.cache
+
+# Room database
+*.db
+*.db-journal
+
+# Android
+.externalNativeBuild/
+captures/

@@ -1,0 +1,483 @@
+/* Login Glass - Authentication UI Styles */
+
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  gap: 24px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.auth-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.auth-header p {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.auth-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.auth-method {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-input);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.auth-method:hover {
+  border-color: var(--accent);
+  background: var(--bg-card-hover);
+}
+
+.auth-method:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.auth-method .icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 8px 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.auth-input-group label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.auth-input-group .input {
+  padding: 12px 14px;
+}
+
+.auth-input-group .input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.auth-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.auth-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--text-dim);
+}
+
+.auth-options a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.auth-options a:hover {
+  text-decoration: underline;
+}
+
+.auth-submit {
+  margin-top: 8px;
+  width: 100%;
+}
+
+.auth-footer {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+.auth-footer a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Device Code Flow */
+.device-code {
+  text-align: center;
+  padding: 16px;
+}
+
+.device-code .code {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+  margin: 16px 0;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  font-family: monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+
+.device-code .code .copy-btn {
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.device-code .code:hover .copy-btn {
+  opacity: 1;
+}
+
+.device-code .qr {
+  margin: 24px auto;
+  max-width: 200px;
+}
+
+.device-code .qr img {
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+.device-code .status {
+  margin-top: 16px;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.device-code .status.pending {
+  color: var(--orange);
+}
+
+.device-code .status.success {
+  color: var(--green);
+}
+
+.device-code .status.error {
+  color: var(--red);
+}
+
+/* Microsoft OAuth */
+.microsoft-login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px;
+  text-align: center;
+}
+
+.microsoft-login .logo {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 8px;
+}
+
+.microsoft-login h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.microsoft-login p {
+  color: var(--text-dim);
+  max-width: 300px;
+  line-height: 1.6;
+}
+
+.microsoft-login .btn {
+  min-width: 240px;
+}
+
+/* Offline Account */
+.offline-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.offline-form .hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.offline-form .preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.offline-form .preview .avatar {
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+}
+
+.offline-form .preview .info {
+  flex: 1;
+}
+
+.offline-form .preview .name {
+  font-weight: 600;
+}
+
+.offline-form .preview .uuid {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+/* Account Selector */
+.account-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.account-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-input);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.account-item:hover {
+  border-color: var(--accent);
+  background: var(--bg-card-hover);
+}
+
+.account-item.selected {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.account-item .avatar {
+  flex-shrink: 0;
+}
+
+.account-item .info {
+  flex: 1;
+  min-width: 0;
+}
+
+.account-item .name {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.account-item .type {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.account-item .actions {
+  display: flex;
+  gap: 4px;
+}
+
+.account-item .icon-btn {
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.account-item:hover .icon-btn {
+  opacity: 1;
+}
+
+/* Two Factor */
+.two-factor {
+  text-align: center;
+}
+
+.two-factor .code-input {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 24px 0;
+}
+
+.two-factor .code-input input {
+  width: 48px;
+  height: 56px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-input);
+  color: var(--text);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  transition: all var(--transition);
+}
+
+.two-factor .code-input input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.two-factor .code-input input.filled {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+/* Loading State */
+.auth-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px;
+  text-align: center;
+}
+
+.auth-loading .spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.auth-loading p {
+  color: var(--text-dim);
+}
+
+/* Error State */
+.auth-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid var(--red);
+  border-radius: var(--radius-lg);
+}
+
+.auth-error .icon {
+  width: 48px;
+  height: 48px;
+  color: var(--red);
+}
+
+.auth-error h3 {
+  color: var(--red);
+}
+
+.auth-error p {
+  color: var(--text-dim);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 24px 20px;
+  }
+  
+  .auth-method {
+    padding: 14px;
+  }
+  
+  .device-code .code {
+    font-size: 1.2rem;
+    padding: 12px 16px;
+  }
+  
+  .two-factor .code-input input {
+    width: 40px;
+    height: 48px;
+    font-size: 1.2rem;
+  }
+}

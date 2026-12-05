@@ -1,0 +1,76 @@
+/* Liquid Background Effect */
+
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.bg canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.12;
+  animation: blobFloat 25s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes blobFloat {
+  0%, 100% { 
+    transform: translate(0, 0) scale(1) rotate(0deg); 
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  12.5% { 
+    transform: translate(30px, -20px) scale(1.05) rotate(45deg); 
+    border-radius: 30% 70% 70% 30% / 50% 60% 40% 50%;
+  }
+  25% { 
+    transform: translate(-20px, 30px) scale(0.95) rotate(90deg); 
+    border-radius: 70% 30% 40% 60% / 40% 50% 60% 50%;
+  }
+  37.5% { 
+    transform: translate(10px, -40px) scale(1.02) rotate(135deg); 
+    border-radius: 40% 60% 60% 40% / 70% 40% 30% 60%;
+  }
+  50% { 
+    transform: translate(-30px, 10px) scale(0.98) rotate(180deg); 
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  62.5% { 
+    transform: translate(20px, -30px) scale(1.03) rotate(225deg); 
+    border-radius: 30% 70% 70% 30% / 50% 60% 40% 50%;
+  }
+  75% { 
+    transform: translate(-10px, 20px) scale(0.97) rotate(270deg); 
+    border-radius: 70% 30% 40% 60% / 40% 50% 60% 50%;
+  }
+  87.5% { 
+    transform: translate(40px, 10px) scale(1.01) rotate(315deg); 
+    border-radius: 40% 60% 60% 40% / 70% 40% 30% 60%;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none;
+    opacity: 0.08;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 760px) {
+  .blob {
+    filter: blur(60px);
+    opacity: 0.1;
+  }
+}

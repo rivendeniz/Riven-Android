@@ -1,0 +1,47 @@
+{
+  "name": "Riven Launcher",
+  "short_name": "Riven",
+  "description": "Minecraft Launcher for Android with modern UI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d1226",
+  "theme_color": "#22d3ee",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "favicon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["games", "utilities"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Create Instance",
+      "short_name": "New Instance",
+      "description": "Create a new Minecraft instance",
+      "url": "/?action=new-instance",
+      "icons": [{ "src": "favicon-180.png", "sizes": "180x180" }]
+    },
+    {
+      "name": "Settings",
+      "short_name": "Settings",
+      "description": "Open launcher settings",
+      "url": "/?action=settings",
+      "icons": [{ "src": "favicon-180.png", "sizes": "180x180" }]
+    }
+  ]
+}

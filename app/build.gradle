@@ -1,0 +1,157 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'kotlin-kapt'
+}
+
+android {
+    namespace 'com.riven.amethyst'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.riven.amethyst"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        
+        // Native library packaging
+        ndk {
+            abiFilters 'arm64-v8a', 'armeabi-v7a'
+        }
+        
+        // Java 17 for newer Minecraft versions
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments += ["room.schemaLocation": "$projectDir/schemas".toString()]
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.debug
+        }
+        debug {
+            minifyEnabled false
+            debuggable true
+            applicationIdSuffix ".debug"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    // Package native libraries
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1,LICENSE,NOTICE}/*"
+        }
+    }
+
+    // Large heap for Minecraft
+    defaultConfig {
+        multiDexEnabled true
+    }
+}
+
+dependencies {
+    // AndroidX
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.fragment:fragment-ktx:1.6.2'
+    implementation 'androidx.activity:activity-ktx:1.8.2'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.7.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0'
+    implementation 'androidx.navigation:navigation-fragment-ktx:2.7.6'
+    implementation 'androidx.navigation:navigation-ui-ktx:2.7.6'
+    implementation 'androidx.drawerlayout:drawerlayout:1.2.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'androidx.preference:preference-ktx:1.2.1'
+    implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.1.0'
+    implementation 'androidx.browser:browser:1.6.0'
+    implementation 'androidx.webkit:webkit:1.8.0'
+
+    // Material Design
+    implementation 'com.google.android.material:material:1.11.0'
+
+    // Kotlin Coroutines
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3'
+
+    // Serialization
+    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3'
+
+    // Networking
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.squareup.okio:okio:3.5.0'
+
+    // JSON
+    implementation 'com.google.code.gson:gson:2.10.1'
+
+    // Image loading
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+    kapt 'com.github.bumptech.glide:compiler:4.16.0'
+
+    // Room Database (for instances, accounts, settings)
+    implementation 'androidx.room:room-runtime:2.6.1'
+    implementation 'androidx.room:room-ktx:2.6.1'
+    kapt 'androidx.room:room-compiler:2.6.1'
+
+    // WorkManager (background downloads)
+    implementation 'androidx.work:work-runtime-ktx:2.9.0'
+
+    // Amethyst/PoJavLauncher dependencies (from local libs)
+    implementation files('libs/lwjgl-3.3.3-natives-release.aar')
+    implementation files('libs/lwjgl-3.4.1-natives-release.aar')
+    implementation files('libs/SDL-release.aar')
+    implementation files('libs/angle-release.aar')
+    implementation files('libs/zstd-jni-release.aar')
+    implementation files('libs/spirv-cross-natives.aar')
+    implementation files('libs/SimpleFPEWrapper-release.aar')
+    implementation files('libs/openal-soft-release.aar')
+    implementation files('libs/MobileGlues-release.aar')
+    implementation files('libs/kopper-zink-release.aar')
+    implementation files('libs/imgui-java-release.aar')
+    implementation files('libs/gson-2.8.6.jar')
+    implementation files('libs/exp4j-0.4.9-SNAPSHOT.jar')
+    implementation files('libs/ExagearApacheCommons.jar')
+
+    // Microsoft Auth (MSAL)
+    implementation 'com.microsoft.identity.client:msal:3.6.1'
+
+    // Crypto
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.77'
+
+    // Logging
+    implementation 'com.jakewharton.timber:timber:5.0.1'
+
+    // Testing
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+}
+
+// Copy native libraries from Amethyst project
+task copyAmethystNatives(type: Copy) {
+    from '../../Amethyst/Amethyst-Android/app_pojavlauncher/src/main/jniLibs'
+    into 'src/main/jniLibs'
+    include '**/*.so'
+}
+
+tasks.named('preBuild') { dependsOn copyAmethystNatives }

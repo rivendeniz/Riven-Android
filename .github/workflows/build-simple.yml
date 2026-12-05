@@ -1,0 +1,84 @@
+name: Build APK (Simple)
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          api-level: 34
+          ndk-version: '25.2.9519653'
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Build Release APK (if tag)
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          ./gradlew assembleRelease -PversionName=$VERSION -PversionCode=${GITHUB_RUN_NUMBER} --no-daemon
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 7
+
+      - name: Upload Release APK
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-apk
+          path: app/build/outputs/apk/release/*.apk
+          retention-days: 30
+
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Riven Amethyst Android ${{ github.ref_name }}
+          body: |
+            ## Riven Amethyst Android ${{ github.ref_name }}
+            
+            Minecraft launcher for Android with:
+            - ✅ Native engine (LWJGL 3, SDL, OpenGL ES/Vulkan)
+            - ✅ Riven's beautiful responsive UI
+            - ✅ Microsoft + Offline/Cracked login
+            - ✅ Fabric/Forge/OptiFine/Vanilla
+            - ✅ Modrinth & CurseForge mods
+            - ✅ Touch controls + gyroscope
+            - ✅ 6 themes, customizable
+            
+            **Install:** Download APK below → Enable unknown sources → Install
+          files: app/build/outputs/apk/release/*.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

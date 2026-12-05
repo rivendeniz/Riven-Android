@@ -1,0 +1,451 @@
+/* Android-specific styles for Riven Launcher */
+
+/* Safe area insets for notches and home indicator */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+/* Prevent zoom on input focus */
+input, select, textarea {
+  font-size: 16px !important;
+}
+
+/* Touch-friendly sizing */
+@media (pointer: coarse) {
+  .btn {
+    min-height: 48px;
+    min-width: 48px;
+    padding: 12px 24px;
+  }
+  
+  .input, .select {
+    min-height: 48px;
+    padding: 12px 16px;
+    font-size: 16px;
+  }
+  
+  .tab {
+    min-height: 48px;
+    padding: 0 16px;
+  }
+  
+  .rail-btn {
+    min-height: 56px;
+    min-width: 56px;
+  }
+  
+  .rail-inst {
+    min-height: 56px;
+    min-width: 56px;
+  }
+  
+  .icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  
+  .toggle {
+    width: 52px;
+    height: 28px;
+  }
+  
+  .modal-actions button {
+    min-height: 48px;
+    flex: 1;
+  }
+}
+
+/* Hide scrollbars on touch devices */
+@media (pointer: coarse) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #22d3ee44;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #22d3ee88;
+  }
+}
+
+/* Rail adjustments for mobile */
+@media (max-width: 760px) {
+  .rail {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
+    height: auto;
+    width: 100%;
+    max-height: 70vh;
+    border-radius: 20px 20px 0 0;
+    border-right: none;
+    border-top: 1px solid var(--border);
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .rail.expanded {
+    transform: translateY(0);
+  }
+  
+  .rail.instances-only {
+    max-height: 50vh;
+  }
+  
+  .rail-toggle {
+    display: none !important;
+  }
+  
+  .rail-add {
+    display: none !important;
+  }
+  
+  .rail-bottom {
+    display: flex !important;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 8px var(--safe-left) 8px var(--safe-right);
+    border-top: 1px solid var(--border);
+  }
+  
+  .rail-btn {
+    flex: 1;
+    max-width: 80px;
+    padding: 8px;
+    font-size: 0;
+  }
+  
+  .rail-btn .ic {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .rail-instances {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 8px;
+  }
+  
+  .rail-inst {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    padding: 4px;
+  }
+  
+  .rail-inst .tile-img,
+  .rail-inst svg {
+    width: 32px !important;
+    height: 32px !important;
+  }
+  
+  .rail .logo {
+    display: none;
+  }
+  
+  .rail-sep {
+    display: none;
+  }
+  
+  /* App layout with bottom rail */
+  .app {
+    padding-bottom: calc(60px + var(--safe-bottom));
+  }
+  
+  /* Floating action button to open rail */
+  .fab-rail-toggle {
+    position: fixed;
+    bottom: calc(16px + var(--safe-bottom));
+    right: calc(16px + var(--safe-right));
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+    border: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+  }
+  
+  .fab-rail-toggle .ic {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Topbar adjustments for mobile */
+@media (max-width: 760px) {
+  .topbar {
+    height: calc(48px + var(--safe-top));
+    padding-top: var(--safe-top);
+  }
+  
+  .who {
+    padding: 8px 12px;
+  }
+  
+  .fps-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+/* Content adjustments */
+@media (max-width: 760px) {
+  .content {
+    padding: 12px;
+    padding-bottom: calc(80px + var(--safe-bottom));
+  }
+  
+  .panel {
+    border-radius: 16px;
+    margin-bottom: 12px;
+  }
+  
+  .panel.hero {
+    border-radius: 20px;
+    padding: 20px;
+  }
+  
+  .hero-info h3 {
+    font-size: 1.5rem;
+  }
+  
+  .stats {
+    gap: 16px;
+  }
+  
+  .stat {
+    min-width: 80px;
+  }
+  
+  .tabs {
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: -8px;
+    scrollbar-width: none;
+  }
+  
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .tab {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .tile {
+    border-radius: 16px;
+  }
+  
+  .tile-art {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+  }
+  
+  .tile-name {
+    font-size: 1rem;
+  }
+  
+  .tile-meta {
+    font-size: 0.8rem;
+  }
+}
+
+/* Modal adjustments */
+@media (max-width: 760px) {
+  .modal {
+    margin: 0;
+    border-radius: 20px 20px 0 0;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+  
+  .backdrop {
+    align-items: flex-end;
+  }
+  
+  .modal-actions {
+    flex-direction: row;
+    padding: 12px;
+    position: sticky;
+    bottom: 0;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    border-radius: 0 0 20px 20px;
+  }
+  
+  .modal-actions button {
+    flex: 1;
+    margin: 0 4px;
+  }
+}
+
+/* Form adjustments */
+@media (max-width: 760px) {
+  .form {
+    gap: 20px;
+  }
+  
+  .form-col {
+    gap: 12px;
+  }
+  
+  .lbl {
+    font-size: 0.85rem;
+  }
+  
+  .input, .select {
+    border-radius: 12px;
+  }
+  
+  .seg {
+    display: flex;
+    gap: 4px;
+    background: var(--bg-input);
+    border-radius: 12px;
+    padding: 4px;
+  }
+  
+  .seg button {
+    flex: 1;
+    border-radius: 8px;
+    padding: 10px 8px;
+    font-size: 0.85rem;
+  }
+  
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  
+  .swatch {
+    aspect-ratio: 1;
+    border-radius: 12px;
+  }
+}
+
+/* Status bar */
+@media (max-width: 760px) {
+  .statusbar {
+    height: calc(32px + var(--safe-bottom));
+    padding-bottom: var(--safe-bottom);
+    font-size: 0.75rem;
+  }
+  
+  #sb-run {
+    display: none;
+  }
+}
+
+/* Toast adjustments */
+@media (max-width: 760px) {
+  .toast {
+    left: 12px;
+    right: 12px;
+    bottom: calc(80px + var(--safe-bottom));
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Keyboard avoidance */
+.keyboard-open .content {
+  padding-bottom: calc(200px + var(--safe-bottom));
+}
+
+/* Touch feedback */
+@media (pointer: coarse) {
+  button:active,
+  .btn:active,
+  .rail-inst:active,
+  .tab:active,
+  .icon-btn:active,
+  .tile:active {
+    transform: scale(0.98);
+    transition: transform 0.05s;
+  }
+  
+  .rail-inst:active {
+    box-shadow: inset 0 0 20px rgba(255,255,255,0.1);
+  }
+}
+
+/* Landscape adjustments */
+@media (orientation: landscape) and (max-height: 500px) {
+  .rail {
+    max-height: 85vh;
+  }
+  
+  .panel.hero {
+    padding: 16px;
+  }
+  
+  .hero-info {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  .stats {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --border: #444;
+    --bg-card: #1a1a1a;
+  }
+  
+  .btn.primary {
+    border: 2px solid currentColor;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dark mode only (app is always dark) */
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: dark;
+  }
+}

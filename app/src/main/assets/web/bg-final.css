@@ -1,0 +1,131 @@
+/* Background Final - Final Background Styles */
+
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.bg canvas#scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Blob animations */
+.bg .blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.1;
+  animation: blobFloat 30s infinite ease-in-out;
+  pointer-events: none;
+}
+
+.bg .b1 {
+  width: 500px;
+  height: 500px;
+  top: -150px;
+  right: -150px;
+  background: var(--c1);
+  animation-delay: 0s;
+}
+
+.bg .b2 {
+  width: 400px;
+  height: 400px;
+  bottom: -100px;
+  left: -100px;
+  background: var(--c2);
+  animation-delay: -15s;
+}
+
+@keyframes blobFloat {
+  0%, 100% { 
+    transform: translate(0, 0) scale(1) rotate(0deg); 
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  25% { 
+    transform: translate(40px, -30px) scale(1.08) rotate(90deg); 
+    border-radius: 30% 70% 70% 30% / 50% 60% 40% 50%;
+  }
+  50% { 
+    transform: translate(-30px, 40px) scale(0.92) rotate(180deg); 
+    border-radius: 70% 30% 40% 60% / 40% 50% 60% 50%;
+  }
+  75% { 
+    transform: translate(20px, -50px) scale(1.04) rotate(270deg); 
+    border-radius: 40% 60% 60% 40% / 70% 40% 30% 60%;
+  }
+}
+
+/* WebGL Scene */
+#scene {
+  width: 100%;
+  height: 100%;
+}
+
+/* Theme-specific backgrounds */
+body[data-theme="aqua"] .bg .b1 { background: #22d3ee; }
+body[data-theme="aqua"] .bg .b2 { background: #0891b2; }
+
+body[data-theme="green"] .bg .b1 { background: #22c55e; }
+body[data-theme="green"] .bg .b2 { background: #16a34a; }
+
+body[data-theme="blue"] .bg .b1 { background: #3b82f6; }
+body[data-theme="blue"] .bg .b2 { background: #2563eb; }
+
+body[data-theme="purple"] .bg .b1 { background: #a855f7; }
+body[data-theme="purple"] .bg .b2 { background: #9333ea; }
+
+body[data-theme="pink"] .bg .b1 { background: #ec4899; }
+body[data-theme="pink"] .bg .b2 { background: #db2777; }
+
+body[data-theme="orange"] .bg .b1 { background: #f59e0b; }
+body[data-theme="orange"] .bg .b2 { background: #d97706; }
+
+body[data-theme="red"] .bg .b1 { background: #ef4444; }
+body[data-theme="red"] .bg .b2 { background: #dc2626; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .bg .blob {
+    animation: none;
+    opacity: 0.06;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 760px) {
+  .bg .blob {
+    filter: blur(60px);
+    opacity: 0.08;
+  }
+  
+  .bg .b1 {
+    width: 300px;
+    height: 300px;
+    top: -100px;
+    right: -100px;
+  }
+  
+  .bg .b2 {
+    width: 250px;
+    height: 250px;
+    bottom: -50px;
+    left: -50px;
+  }
+}
+
+/* Low performance mode */
+body.low-perf .bg .blob {
+  animation: none;
+  opacity: 0.05;
+}
+
+body.low-perf #scene {
+  display: none;
+}

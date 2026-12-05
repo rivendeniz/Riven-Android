@@ -1,0 +1,113 @@
+<resources>
+    <!-- Base theme -->
+    <style name="Theme.RivenAmethyst" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryVariant">@color/colorPrimaryVariant</item>
+        <item name="colorSecondary">@color/colorSecondary</item>
+        <item name="colorSecondaryVariant">@color/colorSecondaryVariant</item>
+        <item name="colorSurface">@color/colorSurface</item>
+        <item name="colorBackground">@color/colorBackground</item>
+        <item name="colorError">@color/colorError</item>
+        <item name="colorOnPrimary">@color/colorOnPrimary</item>
+        <item name="colorOnSecondary">@color/colorOnSecondary</item>
+        <item name="colorOnSurface">@color/colorOnSurface</item>
+        <item name="colorOnBackground">@color/colorOnBackground</item>
+        <item name="colorOnError">@color/colorOnError</item>
+
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.RivenAmethyst.Medium</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.RivenAmethyst.Small</item>
+
+        <item name="materialButtonStyle">@style/Widget.RivenAmethyst.Button</item>
+        <item name="textInputStyle">@style/Widget.RivenAmethyst.TextInputLayout</item>
+        <item name="chipStyle">@style/Widget.RivenAmethyst.Chip</item>
+        <item name="switchStyle">@style/Widget.RivenAmethyst.Switch</item>
+    </style>
+
+    <!-- Game theme - fullscreen, immersive -->
+    <style name="Theme.RivenAmethyst.Game" parent="Theme.RivenAmethyst">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+
+    <!-- Settings theme -->
+    <style name="Theme.RivenAmethyst.Settings" parent="Theme.RivenAmethyst">
+        <item name="windowActionBar">true</item>
+        <item name="windowNoTitle">false</item>
+    </style>
+
+    <!-- Dialog theme -->
+    <style name="Theme.RivenAmethyst.Dialog" parent="Theme.Material3.Dark.Dialog">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorSurface">@color/colorSurface</item>
+        <item name="android:windowBackground">@color/colorSurface</item>
+    </style>
+
+    <!-- Shape appearances -->
+    <style name="ShapeAppearance.RivenAmethyst.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.RivenAmethyst.Small" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">8dp</item>
+    </style>
+
+    <!-- Button styles -->
+    <style name="Widget.RivenAmethyst.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">12dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Widget.RivenAmethyst.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">12dp</item>
+        <item name="strokeWidth">2dp</item>
+        <item name="strokeColor">@color/riven_accent</item>
+    </style>
+
+    <style name="Widget.RivenAmethyst.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/riven_accent</item>
+    </style>
+
+    <!-- TextInputLayout -->
+    <style name="Widget.RivenAmethyst.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/riven_border</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="hintTextColor">@color/riven_text_muted</item>
+        <item name="android:textColorHint">@color/riven_text_muted</item>
+    </style>
+
+    <!-- Chip -->
+    <style name="Widget.RivenAmethyst.Chip" parent="Widget.Material3.Chip.Entry">
+        <item name="chipBackgroundColor">@color/riven_bg_card</item>
+        <item name="textColor">@color/riven_text_primary</item>
+        <item name="chipStrokeColor">@color/riven_border</item>
+        <item name="chipStrokeWidth">1dp</item>
+    </style>
+
+    <!-- Switch -->
+    <style name="Widget.RivenAmethyst.Switch" parent="Widget.Material3.CompoundButton.Switch">
+        <item name="thumbTint">@color/riven_accent</item>
+        <item name="trackTint">@color/riven_border</item>
+    </style>
+
+    <!-- Progress -->
+    <style name="Widget.RivenAmethyst.ProgressBar" parent="Widget.Material3.ProgressIndicator.Linear">
+        <item name="indicatorColor">@color/riven_accent</item>
+        <item name="trackColor">@color/riven_border</item>
+    </style>
+</resources>
