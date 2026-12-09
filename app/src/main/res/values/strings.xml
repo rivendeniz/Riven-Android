@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">Riven Launcher</string>
+    <string name="app_subtitle">Minecraft Başlatıcı</string>
+    <string name="nav_home">Ana</string>
+    <string name="nav_versions">Sürümler</string>
+    <string name="nav_mods">Modlar</string>
+    <string name="nav_modpacks">Modpackler</string>
+    <string name="nav_settings">Ayarlar</string>
+    <string name="play_action">OYNA</string>
+    <string name="action_retry">Tekrar Dene</string>
+    <string name="action_back">Geri</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_delete">Sil</string>
+    <string name="pagination_page_of">Sayfa %1$d / %2$d</string>
+    <string name="pagination_first">İlk Sayfa</string>
+    <string name="pagination_prev">Önceki Sayfa</string>
+    <string name="pagination_next">Sonraki Sayfa</string>
+    <string name="pagination_last">Son Sayfa</string>
+    <string name="quick_access">Hızlı Erişim</string>
+    <string name="downloads_title">İndirme Yöneticisi</string>
+    <string name="servers_title">Sunucular &amp; Hızlı Katılım</string>
+    <string name="backup_title">Yedekleme &amp; Geri Yükleme</string>
+    <string name="pin_lock_title">Riven PIN Kilidi</string>
+    <string name="pin_lock_subtitle">Başlatıcıya erişmek için PIN kodunuzu girin</string>
+    <string name="crash_analyzer_title">Crash Log Analizi</string>
+    <string name="app_update_title">Uygulama Güncelleme Denetimi</string>
+    <string name="language_setting_title">Uygulama Dili</string>
+    <string name="language_system">Sistem Varsayılanı</string>
+    <string name="language_turkish">Türkçe</string>
+    <string name="language_english">English</string>
+    <string name="wifi_only_title">Yalnızca Wi-Fi Üzerinden İndir</string>
+    <string name="wifi_only_subtitle">Mobil veride indirme başlatmadan önce uyar veya duraklat</string>
+</resources>

@@ -1,2 +1,0 @@
-Gradle wrapper dosyaları pakete dahil değil. Android Studio projeyi açınca kendisi kurar;
-komut satırında: gradle wrapper --gradle-version 8.7 && ./gradlew assembleDebug

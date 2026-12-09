@@ -1,0 +1,6 @@
+{
+  "name": "Riven Launcher",
+  "description": "Modern Minecraft launcher with dark neon glassmorphism UI, Microsoft OAuth2 device code authentication, offline accounts, and Room/DataStore persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

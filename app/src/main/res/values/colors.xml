@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="riven_bg">#0D1226</color>
+    <color name="riven_obsidian_bg">#FF0A0A0F</color>
+    <color name="riven_neon_cyan">#FF00E5FF</color>
+    <color name="riven_electric_purple">#FFB14EFF</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
 </resources>
